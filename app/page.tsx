@@ -2,7 +2,7 @@ import CtaBanner from "@/components/CtaBanner";
 import Blob from "@/components/Blob";
 import Spark from "@/components/Spark";
 import FeatureIcon from "@/components/FeatureIcon";
-import { APP_URL } from "@/lib/nav";
+import { APP_URL, SOLUTION_LINKS } from "@/lib/nav";
 
 const FEATURES = [
   {
@@ -40,6 +40,33 @@ const toneClasses: Record<string, string> = {
   berry: "bg-berry-soft text-berry",
   mustard: "bg-mustard-soft text-mustard-ink",
 };
+
+const SOLUTIONS = [
+  { ...SOLUTION_LINKS[0], tone: "coral", icon: "userPlus" },
+  { ...SOLUTION_LINKS[1], tone: "berry", icon: "checklist" },
+  { ...SOLUTION_LINKS[2], tone: "mustard", icon: "shieldCheck" },
+] as const;
+
+const AI_ACTIONS = [
+  {
+    tone: "coral",
+    icon: "upload",
+    title: "Armá el SOP",
+    body: "Grabá la pantalla o subí un doc — la IA escribe los pasos por vos.",
+  },
+  {
+    tone: "berry",
+    icon: "chat",
+    title: "Preguntale al asistente",
+    body: "Respuestas con memoria de la conversación, basadas solo en lo que ya publicaste.",
+  },
+  {
+    tone: "mustard",
+    icon: "quiz",
+    title: "Generá el quiz",
+    body: "Un quiz de comprensión armado solo, para confirmar que quedó claro.",
+  },
+] as const;
 
 const MORE_FEATURES = [
   {
@@ -176,6 +203,34 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* ---------- Soluciones (por objetivo) ---------- */}
+      <section className="bg-paper py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl px-6">
+          <p className="mb-3 text-xs font-bold tracking-wide text-berry uppercase">Según tu objetivo</p>
+          <h2 className="font-heading max-w-md text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
+            Un mismo Manuala, tres problemas distintos
+          </h2>
+          <div className="mt-12 grid gap-6 sm:grid-cols-3">
+            {SOLUTIONS.map((s) => (
+              <a
+                key={s.href}
+                href={s.href}
+                className="group flex flex-col rounded-3xl border border-ink/10 bg-paper-0 p-7 shadow-[0_1px_2px_rgba(28,27,24,0.04),0_8px_24px_rgba(28,27,24,0.05)] transition hover:-translate-y-0.5"
+              >
+                <div
+                  className={`flex h-11 w-11 items-center justify-center rounded-xl ${toneClasses[s.tone]}`}
+                >
+                  <FeatureIcon name={s.icon} className="h-5 w-5" />
+                </div>
+                <h3 className="font-heading mt-4 text-lg font-bold">{s.label}</h3>
+                <p className="mt-2 text-sm text-ink-muted">{s.desc}</p>
+                <span className="mt-4 text-sm font-semibold text-ink group-hover:underline">Ver más →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ---------- Cómo funciona (oscura, split) ---------- */}
       <section id="como-funciona" className="bg-ink py-20 text-paper-0 sm:py-28">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-14 px-6 lg:flex-nowrap">
@@ -213,9 +268,23 @@ export default function LandingPage() {
               Preguntale a tus procesos, no busques en carpetas
             </h2>
             <p className="mt-4 text-ink-muted">
-              Un chat con IA que responde en base a tus SOPs reales — no inventa, busca en lo que ya publicaste. Con
-              memoria de la conversación y tus propias reglas de negocio.
+              Un chat con IA que responde en base a tus SOPs reales — no inventa, busca en lo que ya publicaste.
             </p>
+            <ul className="mt-6 space-y-4">
+              {AI_ACTIONS.map((a) => (
+                <li key={a.title} className="flex gap-3">
+                  <div
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${toneClasses[a.tone]}`}
+                  >
+                    <FeatureIcon name={a.icon} className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold">{a.title}</h3>
+                    <p className="mt-0.5 text-sm text-ink-muted">{a.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
             <a
               href="/producto/chat"
               className="mt-6 inline-block rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white hover:bg-ink-muted"

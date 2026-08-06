@@ -46,6 +46,31 @@ const PATHS: Record<string, ReactNode> = {
       <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
     </>
   ),
+  chat: (
+    <path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-6.5L6 20v-4H7a3 3 0 0 1-3-3V6z" />
+  ),
+  userPlus: (
+    <>
+      <circle cx="9" cy="7.5" r="3" />
+      <path d="M4 21v-1.5a5 5 0 0 1 5-5h0a5 5 0 0 1 3.5 1.4" />
+      <path d="M17 8v6" />
+      <path d="M14 11h6" />
+    </>
+  ),
+  checklist: (
+    <>
+      <rect x="4" y="4" width="16" height="16" rx="3" />
+      <path d="M8 9h8" />
+      <path d="M8 13h5" />
+      <path d="M8 17h3" />
+    </>
+  ),
+  shieldCheck: (
+    <>
+      <path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z" />
+      <path d="M9 12l2 2 4-4" />
+    </>
+  ),
 };
 
 export default function FeatureIcon({ name, className }: { name: keyof typeof PATHS; className?: string }) {
