@@ -1,4 +1,5 @@
 export const APP_URL = "https://use.manuala.app";
+export const SITE_URL = "https://manuala.app";
 
 export const PRODUCT_LINKS = [
   {

@@ -157,6 +157,7 @@ export default function LandingPage() {
       {/* ---------- Features ---------- */}
       <section id="producto" className="bg-paper-0 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-6">
+          <p className="mb-3 text-xs font-bold tracking-wide text-coral uppercase">Documentación de procesos con IA</p>
           <div className="relative inline-block">
             <Spark className="pointer-events-none absolute -top-5 -left-8 h-6 w-6 -rotate-12 text-coral" />
             <h2 className="font-heading max-w-md text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
